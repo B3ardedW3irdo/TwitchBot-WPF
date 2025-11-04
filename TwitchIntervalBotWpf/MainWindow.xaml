@@ -108,6 +108,7 @@
 
         <!-- Buttons -->
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="BtnClear" Content="Clear All" Width="100" Margin="0,0,6,0"/>
             <Button x:Name="BtnValidate" Content="Validate Token" Width="130" Margin="0,0,6,0"/>
             <Button x:Name="BtnSave" Content="Save" Width="90" Margin="0,0,6,0"/>
             <Button x:Name="BtnStart" Content="Start" Width="90" Margin="0,0,6,0"/>

@@ -51,6 +51,8 @@ namespace TwitchIntervalBotWpf
             BtnStart.Click += async (_, __) => await StartAsync();
             BtnStop.Click += (_, __) => Stop();
 
+            BtnClear.Click += (_, __) => ClearAllFields();
+
             _ = LoadConfigAsync();
         }
 
@@ -60,6 +62,26 @@ namespace TwitchIntervalBotWpf
             PwdAccess.PasswordChar = show ? '\0' : '•';
             PwdRefresh.PasswordChar = show ? '\0' : '•';
             PwdClientSecret.PasswordChar = show ? '\0' : '•';
+        }
+
+
+        private void ClearAllFields()
+        {
+            TxtUsername.Clear();
+            PwdAccess.Clear();
+            PwdRefresh.Clear();
+            TxtClientId.Clear();
+            PwdClientSecret.Clear();
+            TxtNewMessage.Clear();
+            ListMessages.Items.Clear();
+            TxtFixedMinutes.Text = "10";
+            TxtMinMinutes.Text = "5";
+            TxtMaxMinutes.Text = "15";
+            RadFixed.IsChecked = true;
+            CmbRotation.SelectedIndex = 0;
+            TxtLog.Clear();
+
+            Log("✅ All fields cleared.");
         }
 
         private void AddMessage()
